@@ -1,0 +1,72 @@
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 30%,
+            #251044 0%,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            ellipse at 80% 70%,
+            #101d49 0%,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #000000,
+            #080817,
+            #100a20,
+            #000000
+        );
+
+    overflow: hidden;
+}
+
+.rocket {
+    position: relative;
+    z-index: 1;
+
+    animation: tkm-off-rocket 4s cubic-bezier(.45, 0, .8, .5) forwards infinite;
+
+    filter:
+        drop-shadow(0 0 8px #38D5FF)
+        drop-shadow(0 0 20px #dfebff);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+        radial-gradient(2px 2px at 30% 40%, white 99%, transparent),
+        radial-gradient(1px 1px at 50% 80%, white 99%, transparent),
+        radial-gradient(2px 2px at 70% 15%, white 99%, transparent),
+        radial-gradient(1px 1px at 85% 60%, white 99%, transparent),
+        radial-gradient(2px 2px at 20% 90%, white 99%, transparent),
+        radial-gradient(1px 1px at 90% 30%, white 99%, transparent);
+
+    background-size: 450px 450px;
+
+    z-index: 0;
+}
+
+@keyframes tkm-off-rocket {
+    from {
+        transform: translateY(100vh);
+    }
+
+    to {
+        transform: translateY(-100vh);
+    }
+}
